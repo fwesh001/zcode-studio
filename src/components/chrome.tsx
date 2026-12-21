@@ -72,7 +72,10 @@ export function Footer() {
           <p className="text-sm opacity-80">Founder: <a className="underline" href="https://zabdiel.tech">zabdiel.tech</a> · <a className="underline" href="https://zabdiel.cv">zabdiel.cv</a> · <a className="underline" href="https://github.com/fwesh001">GitHub</a></p>
         </div>
       </div>
-      <div className="border-t border-white/20 py-4 text-center text-sm opacity-70">© 2026 ZCODE Studio · Booking new projects · Replies within 1 business day</div>
+      <div className="border-t border-white/20 py-4 px-4 text-center text-sm opacity-70">
+        <p>ZCODE Studio — Registered with SMEDAN (Small and Medium Enterprises Development Agency of Nigeria) · <a className="underline" href="/SMEDAN-ZCODE-Studio-Certificate.pdf" target="_blank" rel="noreferrer">View certificate</a></p>
+        <p className="mt-1">© 2026 ZCODE Studio · Booking new projects · Replies within 1 business day</p>
+      </div>
     </footer>
   );
 }
