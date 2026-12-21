@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { packages, faqs } from "@/lib/data";
+import { getPackages, getFaqs } from "@/lib/content";
 import { CheckList, SectionHead } from "@/components/cards";
 export const metadata: Metadata = { title: "Pricing", description: "ZCODE Studio packages: Launch from ₦250,000, Studio from ₦600,000, Product from ₦1,500,000, Brand Kit from ₦200,000.", alternates: { canonical: "/pricing" } };
-export default function Pricing() {
+export default async function Pricing() {
+  const [packages, faqs] = await Promise.all([getPackages(), getFaqs()]);
   return (<div className="mx-auto max-w-6xl px-4 pt-12">
     <SectionHead label="Pricing" title="Packages, no guesswork" />
     <p className="max-w-2xl text-lg -mt-4 mb-10">“From” prices with typical ranges. You always get a fixed written quote before work starts. Prices exclude domain, hosting and third-party fees.</p>

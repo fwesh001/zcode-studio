@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { services } from "@/lib/data";
+import { getServices } from "@/lib/content";
 import { CheckList, SectionHead } from "@/components/cards";
 export const metadata: Metadata = { title: "Services", description: "Websites, products & MVPs, branding & graphics, and UI design from ZCODE Studio, Abuja.", alternates: { canonical: "/services" } };
-export default function Services() {
+export default async function Services() {
+  const services = await getServices();
   return (<div className="mx-auto max-w-6xl px-4 pt-12">
     <SectionHead label="Services" title="What we build for you" />
     <div className="grid gap-6 md:grid-cols-2">

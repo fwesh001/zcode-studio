@@ -3,17 +3,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
-import { projects } from "@/lib/data";
+import { projects as seedProjects } from "@/lib/data";
+import { getProjects } from "@/lib/content";
 import { CheckList } from "@/components/cards";
-export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
+export function generateStaticParams() { return seedProjects.map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params; const p = projects.find((x) => x.slug === slug);
+  const { slug } = await params; const p = (await getProjects()).find((x) => x.slug === slug);
   if (!p) return {};
   return { title: `${p.name} case study`, description: p.outcome, alternates: { canonical: `/work/${p.slug}` },
     openGraph: { title: `${p.name} · ZCODE Studio`, description: p.outcome, images: [p.images[0]] } };
 }
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const projects = await getProjects();
   const idx = projects.findIndex((x) => x.slug === slug);
   if (idx < 0) notFound();
   const p = projects[idx]; const next = projects[(idx + 1) % projects.length];

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, Trophy, Award, Smartphone, Zap, Handshake, Wallet } from "lucide-react";
-import { projects, services, packages, faqs, site, whatsappLink } from "@/lib/data";
+import { site, whatsappLink } from "@/lib/data";
+import { getProjects, getServices, getPackages, getFaqs, getTestimonials } from "@/lib/content";
 import { WorkCard, CheckList, SectionHead } from "@/components/cards";
 
-export default function Home() {
+export default async function Home() {
+  const [projects, services, packages, faqs, testimonials] = await Promise.all([getProjects(), getServices(), getPackages(), getFaqs(), getTestimonials()]);
   return (
     <div className="mx-auto max-w-6xl px-4">
       {/* Hero */}
@@ -130,6 +132,19 @@ export default function Home() {
         </div>
       </section>
 
+      {testimonials.length > 0 && (
+        <section className="pt-16">
+          <SectionHead label="Client words" title="What clients say" />
+          <div className="grid gap-6 md:grid-cols-2">
+            {testimonials.map((t) => (
+              <figure key={t.name + t.quote} className="card p-6" style={{ boxShadow: "6px 6px 0 #0B6B4F" }}>
+                <blockquote className="text-lg font-bold">“{t.quote}”</blockquote>
+                <figcaption className="mono text-sm mt-4">{t.name}{t.role ? ` · ${t.role}` : ""}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
       {/* FAQ */}
       <section className="pt-20">
         <SectionHead label="07 — FAQ" title="Questions, answered straight" />

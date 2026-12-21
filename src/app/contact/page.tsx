@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Mail, MessageCircle, MapPin, Clock } from "lucide-react";
 import ContactForm from "@/components/contact-form";
 import { SectionHead } from "@/components/cards";
-import { site, whatsappLink, faqs } from "@/lib/data";
+import { site, whatsappLink } from "@/lib/data";
+import { getFaqs } from "@/lib/content";
 export const metadata: Metadata = { title: "Contact", description: "Start a project with ZCODE Studio. Tell us the idea — honest price and timeline within 1 business day.", alternates: { canonical: "/contact" } };
-export default function Contact() {
+export default async function Contact() {
+  const faqs = await getFaqs();
   return (<div className="mx-auto max-w-6xl px-4 pt-12">
     <SectionHead label="Contact" title="Have an idea? No long talk." />
     <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
