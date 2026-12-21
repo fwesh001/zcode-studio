@@ -27,6 +27,8 @@ export default function AdminPanel() {
   const [form, setForm] = useState<Row | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [supabase, setSupabase] = useState<boolean | null>(null);
+  const [seeded, setSeeded] = useState(false);
+  const [seeding, setSeeding] = useState(false);
   const [demo, setDemo] = useState(false);
   const [msg, setMsg] = useState("");
   const [q, setQ] = useState("");
@@ -36,7 +38,7 @@ export default function AdminPanel() {
     setMsg("");
     const r = await fetch(`/api/admin/entity?entity=${entity}`);
     const d = await r.json().catch(() => ({}));
-    if (entity === "overview") { setCounts(d.counts || {}); setSupabase(Boolean(d.supabase)); }
+    if (entity === "overview") { setCounts(d.counts || {}); setSupabase(Boolean(d.supabase)); setSeeded(Boolean(d.seeded)); }
     else { setRows(d.rows || []); setDemo(Boolean(d.demo)); }
   }, []);
   useEffect(() => { load(tab); setForm(null); }, [tab, load]);
@@ -64,10 +66,12 @@ export default function AdminPanel() {
     load(tab);
   }
   async function seed() {
-    if (!confirm("Seed Supabase with current site content (work, services, pricing, FAQ, settings)? Existing slugs/keys update.")) return;
+    if (seeded && !confirm("Already seeded. Re-running is safe: duplicates are removed and only missing rows are added. Continue?")) return;
+    setSeeding(true);
     const r = await fetch("/api/admin/entity", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "seed" }) });
     const d = await r.json().catch(() => ({}));
-    setMsg(r.ok ? "Seeded from current site content." : d.error || "Seed failed");
+    setSeeding(false);
+    setMsg(r.ok ? (d.alreadySeeded ? "Already seeded — duplicates removed, nothing added." : "Seeded missing rows only. Counts: " + JSON.stringify(d.counts)) : d.error || "Seed failed");
     load("overview");
   }
   async function upload(file: File) {
@@ -118,7 +122,7 @@ export default function AdminPanel() {
             <div className="card p-5 mt-6 grid gap-3">
               <p className="font-black text-xl">Quick actions</p>
               <div className="flex flex-wrap gap-3">
-                <button className="btn btn-green" onClick={seed}>Seed Supabase from current site</button>
+                <button className="btn btn-green" onClick={seed} disabled={seeding}>{seeding ? "Seeding…" : seeded ? "Already seeded — re-check / clean duplicates" : "Seed Supabase from current site"}</button>
                 <button className="btn btn-white" onClick={() => setTab("leads")}>Check leads</button>
                 <a className="btn btn-white" href="https://vercel.com" target="_blank" rel="noreferrer">Vercel Analytics</a>
               </div>
