@@ -4,8 +4,8 @@ export const site = {
   altTagline: "We build brands, websites & products",
   url: "https://studio.zabdiel.tech",
   email: "hello@zabdiel.cv",
-  // Set NEXT_PUBLIC_WHATSAPP_NUMBER in Vercel (international format, no +) to enable WhatsApp buttons.
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
+  // Public WhatsApp from zabdiel.tech portfolio; NEXT_PUBLIC_WHATSAPP_NUMBER overrides.
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2347025067494",
   marker: "zcode-studio-v1",
 };
 export const whatsappLink = site.whatsapp
