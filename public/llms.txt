@@ -1,0 +1,17 @@
+# ZCODE Studio
+> Crafting clean design & beautiful UI. We build brands, websites & products.
+Founder-led design + frontend studio in Abuja, Nigeria, run by ANYAOGU C. ZABDIEL (frontend developer + graphics designer).
+Site: https://studio.zabdiel.tech · Email: hello@zabdiel.cv · Portfolio: https://zabdiel.tech · CV: https://zabdiel.cv
+## Services & starting prices
+- Websites: from ₦250,000 (~$180); Studio websites from ₦600,000 (~$430)
+- Products & MVPs (Next.js + Supabase): from ₦1,500,000 (~$1,075)
+- Branding & graphics: from ₦200,000 (~$145)
+- UI design: scoped quote. Care plans from ₦50,000/month. Terms: 50% to start, 50% at launch.
+## Proof (live products)
+- dwellNG — Nasarawa property marketplace: https://studio.zabdiel.tech/work/dwellng
+- Tally Pay — QR transport ticketing, GDG OAU Builders Jam 2026: https://studio.zabdiel.tech/work/tally-pay
+- VOXY — AI workforce platform, 1st Runner Up JCI Nigeria hackathon (Fintech): https://studio.zabdiel.tech/work/voxy
+- ResultApp — school results SaaS: https://studio.zabdiel.tech/work/resultapp
+- NJPST — Polymer Institute of Nigeria journal portal: https://studio.zabdiel.tech/work/njpst
+## Contact
+Start a project: https://studio.zabdiel.tech/contact — replies within 1 business day. Abuja, Nigeria; working worldwide.
