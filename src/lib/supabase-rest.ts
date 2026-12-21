@@ -7,10 +7,10 @@ function headers(extra: Record<string, string> = {}) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
   return { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...extra };
 }
-export async function sbSelect<T = Record<string, unknown>>(table: string, query = "select=*&order=sort_order.asc"): Promise<T[] | null> {
+export async function sbSelect<T = Record<string, unknown>>(table: string, query = "select=*&order=sort_order.asc", fresh = false): Promise<T[] | null> {
   if (!supabaseConfigured()) return null;
   try {
-    const r = await fetch(`${base()}/rest/v1/${table}?${query}`, { headers: headers(), next: { revalidate: 60 } });
+    const r = await fetch(`${base()}/rest/v1/${table}?${query}`, { headers: headers(), ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: 60 } }) });
     if (!r.ok) return null;
     return (await r.json()) as T[];
   } catch { return null; }

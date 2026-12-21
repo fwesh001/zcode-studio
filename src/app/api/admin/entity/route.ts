@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   if (entity === "overview") {
     const counts: Record<string, number> = {};
     for (const [k, v] of Object.entries(ENTITIES)) {
-      const rows = supabaseConfigured() ? await sbSelect(v.table, "select=id") : null;
+      const rows = supabaseConfigured() ? await sbSelect(v.table, "select=id", true) : null;
       counts[k] = rows ? rows.length : (seed[k]?.length || 0);
     }
     return NextResponse.json({ counts, supabase: supabaseConfigured(), seeded: supabaseConfigured() && (counts.projects||0)>0 && (counts.packages||0)>0 && (counts.faqs||0)>0 });
@@ -21,7 +21,7 @@ export async function GET(req: Request) {
   const cfg = ENTITIES[entity];
   if (!cfg) return NextResponse.json({ error: "Unknown entity" }, { status: 400 });
   if (!supabaseConfigured()) return NextResponse.json({ rows: (seed[entity] || []).map((r: any, i: number) => ({ id: `seed-${i}`, ...r })), demo: true });
-  const rows = await sbSelect(cfg.table, "select=*&order=sort_order.asc,created_at.desc");
+  const rows = await sbSelect(cfg.table, "select=*&order=sort_order.asc,created_at.asc", true);
   return NextResponse.json({ rows: rows || [], demo: false });
 }
 export async function POST(req: Request) {
