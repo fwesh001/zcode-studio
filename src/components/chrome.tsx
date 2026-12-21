@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { site, whatsappLink } from "@/lib/data";
 
@@ -16,6 +17,8 @@ export function Logo() {
 }
 
 export function Header() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
   const [open, setOpen] = useState(false);
   const links = [["Work", "/work"], ["Services", "/services"], ["Pricing", "/pricing"], ["About", "/about"]];
   return (
@@ -42,11 +45,15 @@ export function Header() {
 }
 
 export function Marquee() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
   const items = "FRONTEND ✦ GRAPHICS ✦ BRANDS ✦ WEBSITES ✦ PRODUCTS ✦ ABUJA → WORLDWIDE ✦ ";
   return <div className="marquee" aria-hidden="true"><span className="marquee-track">{items.repeat(4)}</span></div>;
 }
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
   return (
     <footer className="border-t-[3px] border-black mt-20" style={{ background: "#111", color: "#FAF6EE" }}>
       <div className="mx-auto max-w-6xl px-4 py-12 grid gap-8 md:grid-cols-3">
@@ -71,6 +78,8 @@ export function Footer() {
 }
 
 export function StickyCTA() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
   return (
     <div className="fixed bottom-3 inset-x-3 z-40 md:hidden">
       <Link href="/contact" className="btn btn-gold w-full justify-center text-base">Start a project <ArrowUpRight size={18} /></Link>
