@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Trophy, Award } from "lucide-react";
 import { SectionHead, CheckList } from "@/components/cards";
@@ -7,10 +8,8 @@ export default function About() {
   return (<div className="mx-auto max-w-6xl px-4 pt-12">
     <SectionHead label="About" title="Founder-led, proof-heavy" />
     <div className="grid gap-8 md:grid-cols-[1fr_1.4fr]">
-      <div className="card p-8 grid place-items-center text-center" style={{ background: "#0B6B4F", color: "#fff", boxShadow: "8px 8px 0 #E8A33D" }}>
-        <span className="relative grid place-items-center w-28 h-28 rounded-2xl border-[3px] border-black bg-white text-6xl font-black" style={{ color: "#0B6B4F", boxShadow: "6px 6px 0 #111" }}>
-          Z<span className="absolute bottom-2 right-2 w-5 h-5 rounded-full border-[3px] border-black" style={{ background: "#E8A33D" }} />
-        </span>
+      <div className="card p-6 grid place-items-center text-center" style={{ background: "#0B6B4F", color: "#fff", boxShadow: "8px 8px 0 #E8A33D" }}>
+        <Image src="/founder-zabdiel.webp" alt="ANYAOGU C. ZABDIEL, founder of ZCODE Studio" width={716} height={920} priority className="w-full max-w-[320px] h-auto rounded-2xl border-[3px] border-black object-cover" style={{ boxShadow: "6px 6px 0 #111" }} />
         <p className="font-black text-2xl mt-5">ANYAOGU C. ZABDIEL</p>
         <p className="mono text-sm mt-1">Founder · Frontend Developer + Graphics Designer</p>
         <p className="mt-2 opacity-90">Abuja, Nigeria · B.Sc. Computer Science, NOUN</p>
