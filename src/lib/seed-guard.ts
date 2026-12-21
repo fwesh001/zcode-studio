@@ -60,6 +60,11 @@ export async function seedIdempotent() {
     const existing = await freshRows(table);
     const have = new Set(existing.map((r) => norm(r[key])));
     const missing = rows.filter((r) => !have.has(norm(r[key])));
+    // Restore canonical seed order (earliest seed may predate a reorder).
+    for (const r of rows) {
+      const cur = existing.find((e) => norm(e[key]) === norm(r[key]));
+      if (cur && cur.sort_order !== r.sort_order) await sbWrite("PATCH", `${table}?id=eq.${encodeURIComponent(cur.id)}`, { sort_order: r.sort_order, ...(entity === "projects" ? { featured: r.featured } : {}) });
+    }
     let inserted = 0;
     if (missing.length) {
       const r = await sbWrite("POST", table, missing);
