@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: "ZCODE Studio", description: site.tagline + ". " + site.altTagline + ".", url: site.url, siteName: "ZCODE Studio", images: ["/og.png"], type: "website" },
   twitter: { card: "summary_large_image", title: "ZCODE Studio", description: site.tagline, images: ["/og.png"] },
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
+  verification: { other: { "msvalidate.01": "4AB0B18FFC51D710C8037974C1B49CFA" } },
 };
 
 const jsonLd = {
