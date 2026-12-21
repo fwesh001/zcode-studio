@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getProjects } from "@/lib/content";
 import { WorkCard, SectionHead } from "@/components/cards";
-export const metadata: Metadata = { title: "Work", description: "Live products shipped by ZCODE Studio: dwellNG, Tally Pay, VOXY, ResultApp and NJPST.", alternates: { canonical: "/work" } };
+export const metadata: Metadata = { title: "Work", description: "Live products shipped by ZCODE Studio: NJPST, ResultApp, dwellNG, Tally Pay and VOXY.", alternates: { canonical: "/work" } };
 export default async function Work() {
   const projects = await getProjects();
   return (<div className="mx-auto max-w-6xl px-4 pt-12">

@@ -18,7 +18,7 @@ export default function About() {
         <article className="card p-6">
           <h2 className="text-2xl font-black">One person, design to deployment</h2>
           <p className="mt-3">ZCODE Studio is deliberately small: a founder-led studio where the person who designs your product is the person who builds it. No handoff loss between design and code, no account managers, no disappearing after payment. Collaborators are brought in per project when scope demands it — honestly, not hidden behind a fake 50-person agency front.</p>
-          <CheckList items={["Live products: dwellNG, Tally Pay, VOXY, ResultApp, NJPST", "Nigerian-context fluency: fees, WhatsApp-first contact, mobile-first realities", "Hackathon speed with production discipline"]} />
+          <CheckList items={["Live products: NJPST, ResultApp, dwellNG, Tally Pay, VOXY", "Nigerian-context fluency: fees, WhatsApp-first contact, mobile-first realities", "Hackathon speed with production discipline"]} />
         </article>
         <article className="card p-6" style={{ boxShadow: "7px 7px 0 #E8A33D" }}>
           <h2 className="text-2xl font-black"><Trophy className="inline" /> 1st Runner Up — JCI Hackathon</h2>

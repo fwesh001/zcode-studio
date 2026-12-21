@@ -8,10 +8,10 @@ Site: https://studio.zabdiel.tech · Email: hello@zabdiel.cv · Portfolio: https
 - Branding & graphics: from ₦200,000 (~$145)
 - UI design: scoped quote. Care plans from ₦50,000/month. Terms: 50% to start, 50% at launch.
 ## Proof (live products)
+- NJPST — Polymer Institute of Nigeria journal portal: https://studio.zabdiel.tech/work/njpst
+- ResultApp — school results SaaS: https://studio.zabdiel.tech/work/resultapp
 - dwellNG — Nasarawa property marketplace: https://studio.zabdiel.tech/work/dwellng
 - Tally Pay — QR transport ticketing, GDG OAU Builders Jam 2026: https://studio.zabdiel.tech/work/tally-pay
 - VOXY — AI workforce platform, 1st Runner Up JCI Nigeria hackathon (Fintech): https://studio.zabdiel.tech/work/voxy
-- ResultApp — school results SaaS: https://studio.zabdiel.tech/work/resultapp
-- NJPST — Polymer Institute of Nigeria journal portal: https://studio.zabdiel.tech/work/njpst
 ## Contact
 Start a project: https://studio.zabdiel.tech/contact — replies within 1 business day. Abuja, Nigeria; working worldwide.
