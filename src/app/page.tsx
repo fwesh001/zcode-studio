@@ -23,9 +23,9 @@ export default async function Home() {
           {whatsappLink && <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn btn-green text-lg">WhatsApp</a>}
         </div>
         <div className="flex flex-wrap gap-3 mt-10">
-          <span className="sticker rotate-2 text-sm" style={{ background: "#E8A33D" }}><Trophy size={16} className="inline" /> 1st Runner Up — JCI Hackathon</span>
-          <span className="sticker -rotate-1 text-sm bg-white">5 live products</span>
-          <span className="sticker rotate-1 text-sm text-white" style={{ background: "#0B6B4F" }}><Smartphone size={16} className="inline" /> Mobile-first, always</span>
+          <span className="sticker text-sm" style={{ background: "#E8A33D" }}><Trophy size={16} className="inline" /> 1st Runner Up — JCI Hackathon</span>
+          <span className="sticker text-sm bg-white">5 live products</span>
+          <span className="sticker text-sm text-white" style={{ background: "#0B6B4F" }}><Smartphone size={16} className="inline" /> Mobile-first, always</span>
         </div>
       </section>
 
