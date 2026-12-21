@@ -60,13 +60,33 @@ export default function AdminPanel() {
     setMsg(r.ok ? "Deleted." : d.error || "Delete failed");
     if (r.ok) { setForm(null); load(tab); }
   }
+  const [moving, setMoving] = useState(false);
   async function move(row: Row, dir: number) {
-    const idx = rows.indexOf(row); const other = rows[idx + dir];
-    if (!other) return;
-    for (const [r, order] of [[row, other.sort_order ?? idx + dir + 1], [other, row.sort_order ?? idx + 1]] as const) {
-      await fetch("/api/admin/entity", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity: tab, row: { ...r, sort_order: order } }) });
+    const idx = rows.findIndex((r) => r.id === row.id);
+    const other = rows[idx + dir];
+    if (!other || moving) return;
+    if (demo) { setMsg("Read-only preview — connect Supabase to save order."); return; }
+    // Reorder the whole list and renumber 1..n: fixes equal/missing
+    // sort_order values where a plain swap would change nothing.
+    const next = [...rows];
+    [next[idx], next[idx + dir]] = [next[idx + dir], next[idx]];
+    const renumbered: Row[] = next.map((r, i) => ({ ...r, sort_order: i + 1 }));
+    setRows(renumbered); // optimistic: card moves immediately
+    setMoving(true);
+    let err = "";
+    try {
+      for (const r of renumbered) {
+        if (rows.find((o) => o.id === r.id)?.sort_order === r.sort_order) continue;
+        const res = await fetch("/api/admin/entity", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity: tab, row: { id: r.id, sort_order: r.sort_order } }) });
+        if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Reorder failed");
+      }
+    } catch (e) {
+      err = e instanceof Error ? e.message : "Reorder failed";
+    } finally {
+      setMoving(false);
     }
-    load(tab);
+    await load(tab); // fresh (no-store) reload confirms persisted order
+    setMsg(err || "Order saved. Live site updated.");
   }
   async function seed() {
     if (seeded && !confirm("Already seeded. Re-running is safe: duplicates are removed and only missing rows are added. Continue?")) return;
@@ -162,7 +182,7 @@ export default function AdminPanel() {
             <label className="flex items-center gap-2 mt-5 max-w-md"><Search size={18} /><input placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" /></label>
             <div className="grid lg:grid-cols-2 gap-6 mt-6 items-start">
               <div className="grid gap-3">
-                {filtered.map((row) => (
+                {filtered.map((row, i) => (
                   <div key={row.id} role="button" tabIndex={0} aria-label={`Edit ${row.name || row.title || row.question || row.key || "row"}`}
                     className={`card p-4 flex items-center justify-between gap-3 cursor-pointer work-card ${form?.id === row.id ? "outline outline-[3px] outline-[#0B6B4F]" : ""}`}
                     onClick={() => openEdit(row)}
@@ -173,8 +193,8 @@ export default function AdminPanel() {
                       <p className="chip mt-2 !py-1 text-xs"><Pencil size={13} /> Edit</p>
                     </div>
                     <div className="flex gap-1 shrink-0">
-                      <button aria-label="Move up" className="chip" onClick={(e) => { e.stopPropagation(); move(row, -1); }}><ArrowUp size={15} /></button>
-                      <button aria-label="Move down" className="chip" onClick={(e) => { e.stopPropagation(); move(row, 1); }}><ArrowDown size={15} /></button>
+                      <button type="button" aria-label="Move up" disabled={moving || i === 0} className="chip !min-h-[44px] !min-w-[44px] justify-center disabled:opacity-30" onClick={(e) => { e.stopPropagation(); move(row, -1); }}><ArrowUp size={15} /></button>
+                      <button type="button" aria-label="Move down" disabled={moving || i === filtered.length - 1} className="chip !min-h-[44px] !min-w-[44px] justify-center disabled:opacity-30" onClick={(e) => { e.stopPropagation(); move(row, 1); }}><ArrowDown size={15} /></button>
                     </div>
                   </div>
                 ))}
