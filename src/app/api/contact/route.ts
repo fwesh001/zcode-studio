@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sbWrite, supabaseConfigured } from "@/lib/supabase-rest";
 
 const hits = new Map<string, number[]>();
 function rateLimited(ip: string) {
@@ -21,6 +22,10 @@ export async function POST(req: Request) {
   const enquiry = { name, contact, type: String(body.type || ""), budget: String(body.budget || ""),
     timeline: String(body.timeline || "").slice(0, 200), message, at: new Date().toISOString(), source: "studio.zabdiel.tech" };
   let delivered = false;
+  if (supabaseConfigured()) {
+    const r = await sbWrite("POST", "zcode_leads", { name, contact, type: enquiry.type, budget: enquiry.budget, timeline: enquiry.timeline, message, status: "new" });
+    delivered = r.ok || delivered;
+  }
   try {
     if (process.env.CONTACT_WEBHOOK_URL) {
       const r = await fetch(process.env.CONTACT_WEBHOOK_URL, { method: "POST",
