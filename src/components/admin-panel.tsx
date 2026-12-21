@@ -1,6 +1,6 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
-import { LayoutDashboard, FolderGit2, Wrench, Wallet, HelpCircle, MessageSquareQuote, FileText, Inbox, Settings, ShieldCheck, ImagePlus, LogOut, Plus, Trash2, ArrowUp, ArrowDown, ExternalLink, Search } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { LayoutDashboard, FolderGit2, Wrench, Wallet, HelpCircle, MessageSquareQuote, FileText, Inbox, Settings, ShieldCheck, ImagePlus, LogOut, Plus, Trash2, Pencil, ArrowUp, ArrowDown, ExternalLink, Search } from "lucide-react";
 
 const TABS = [
   ["overview", "Overview", LayoutDashboard], ["projects", "Work", FolderGit2], ["services", "Services", Wrench],
@@ -33,6 +33,9 @@ export default function AdminPanel() {
   const [msg, setMsg] = useState("");
   const [q, setQ] = useState("");
   const [uploadUrl, setUploadUrl] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const openEdit = (row: Row) => setForm({ ...row });
+  useEffect(() => { if (form) formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [form?.id, form === null]);
 
   const load = useCallback(async (entity: string) => {
     setMsg("");
@@ -160,21 +163,25 @@ export default function AdminPanel() {
             <div className="grid lg:grid-cols-2 gap-6 mt-6 items-start">
               <div className="grid gap-3">
                 {filtered.map((row) => (
-                  <div key={row.id} className="card p-4 flex items-center justify-between gap-3">
-                    <button className="text-left min-w-0" onClick={() => setForm({ ...row })}>
+                  <div key={row.id} role="button" tabIndex={0} aria-label={`Edit ${row.name || row.title || row.question || row.key || "row"}`}
+                    className={`card p-4 flex items-center justify-between gap-3 cursor-pointer work-card ${form?.id === row.id ? "outline outline-[3px] outline-[#0B6B4F]" : ""}`}
+                    onClick={() => openEdit(row)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEdit(row); } }}>
+                    <div className="text-left min-w-0">
                       <p className="font-black truncate">{row.name || row.title || row.question || row.key || row.contact || row.id}</p>
                       <p className="mono text-xs opacity-70 truncate">{row.slug || row.status || row.price || row.value || row.created_at || ""} {row.published === false ? "· draft" : ""}</p>
-                    </button>
+                      <p className="chip mt-2 !py-1 text-xs"><Pencil size={13} /> Edit</p>
+                    </div>
                     <div className="flex gap-1 shrink-0">
-                      <button aria-label="Move up" className="chip" onClick={() => move(row, -1)}><ArrowUp size={15} /></button>
-                      <button aria-label="Move down" className="chip" onClick={() => move(row, 1)}><ArrowDown size={15} /></button>
+                      <button aria-label="Move up" className="chip" onClick={(e) => { e.stopPropagation(); move(row, -1); }}><ArrowUp size={15} /></button>
+                      <button aria-label="Move down" className="chip" onClick={(e) => { e.stopPropagation(); move(row, 1); }}><ArrowDown size={15} /></button>
                     </div>
                   </div>
                 ))}
                 {!filtered.length && <p className="card p-5">Nothing here yet.</p>}
               </div>
               {form && (
-                <form className="card p-5 grid gap-4" style={{ boxShadow: "6px 6px 0 #E8A33D" }} onSubmit={(e) => { e.preventDefault(); save(); }}>
+                <form ref={formRef} className="card p-5 grid gap-4 scroll-mt-40" style={{ boxShadow: "6px 6px 0 #E8A33D" }} onSubmit={(e) => { e.preventDefault(); save(); }}>
                   <p className="font-black text-xl">{form.id ? "Edit" : "New"} {tab.slice(0, -1)}</p>
                   {FIELDS[tab].map(([field, type]) => (
                     <label key={field} className="grid gap-1 font-bold text-sm">
