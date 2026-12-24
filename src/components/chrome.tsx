@@ -31,11 +31,13 @@ export function Header() {
           <ThemeToggleNav />
           <Link href="/contact" className="btn btn-gold !min-h-[44px] !py-2">Start a project <ArrowUpRight size={18} /></Link>
         </nav>
-        <span className="md:hidden"><ThemeToggleNav /></span>
-        <button className="menu-btn md:hidden grid place-items-center w-11 h-11 border-[3px] border-black rounded-[10px] bg-white" style={{ boxShadow: "3px 3px 0 #111" }}
-          aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="md:hidden ml-auto flex items-center gap-2">
+          <ThemeToggleNav />
+          <button className="menu-btn grid place-items-center w-11 h-11 shrink-0 border-[3px] border-black rounded-[10px] bg-white" style={{ boxShadow: "3px 3px 0 #111" }}
+            aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
       {open && (
         <nav className="md:hidden border-t-[3px] border-black px-4 py-4 grid gap-3 font-extrabold text-lg" aria-label="Mobile">
