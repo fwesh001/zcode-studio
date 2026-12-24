@@ -8,7 +8,7 @@ import { site, whatsappLink } from "@/lib/data";
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2 font-black text-lg" aria-label="ZCODE Studio home">
-      <span className="relative grid place-items-center w-10 h-10 rounded-[10px] border-[3px] border-black text-white text-xl" style={{ background: "#0B6B4F", boxShadow: "3px 3px 0 #111" }}>
+      <span className="logo-mark relative grid place-items-center w-10 h-10 rounded-[10px] border-[3px] border-black text-white text-xl" style={{ background: "#0B6B4F", boxShadow: "3px 3px 0 #111" }}>
         Z<span className="absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full border-2 border-black" style={{ background: "#E8A33D" }} />
       </span>
       ZCODE<span className="hidden sm:inline" style={{ color: "#0B6B4F" }}>Studio</span>
@@ -22,14 +22,14 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const links = [["Work", "/work"], ["Services", "/services"], ["Pricing", "/pricing"], ["About", "/about"]];
   return (
-    <header className="sticky top-0 z-50 border-b-[3px] border-black" style={{ background: "#FAF6EE" }}>
+    <header className="site-header sticky top-0 z-50 border-b-[3px] border-black" style={{ background: "#FAF6EE" }}>
       <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-3">
         <Logo />
         <nav className="hidden md:flex items-center gap-6 font-bold" aria-label="Main">
           {links.map(([t, h]) => <Link key={h} href={h} className="hover:underline underline-offset-4">{t}</Link>)}
           <Link href="/contact" className="btn btn-gold !min-h-[44px] !py-2">Start a project <ArrowUpRight size={18} /></Link>
         </nav>
-        <button className="md:hidden grid place-items-center w-11 h-11 border-[3px] border-black rounded-[10px] bg-white" style={{ boxShadow: "3px 3px 0 #111" }}
+        <button className="menu-btn md:hidden grid place-items-center w-11 h-11 border-[3px] border-black rounded-[10px] bg-white" style={{ boxShadow: "3px 3px 0 #111" }}
           aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>
@@ -55,7 +55,7 @@ export function Footer() {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return null;
   return (
-    <footer className="border-t-[3px] border-black mt-20" style={{ background: "#111", color: "#FAF6EE" }}>
+    <footer className="site-footer border-t-[3px] border-black mt-20" style={{ background: "#111", color: "#FAF6EE" }}>
       <div className="mx-auto max-w-6xl px-4 py-12 grid gap-8 md:grid-cols-3">
         <div>
           <p className="text-3xl font-black">ZCODE Studio</p>

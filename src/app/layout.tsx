@@ -28,8 +28,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="professional" suppressHydrationWarning>
       <body data-marker={site.marker}>
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('zcode-theme');if(t==='neo'||t==='professional')document.documentElement.dataset.theme=t}catch(e){}" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Marquee />
         <Header />
