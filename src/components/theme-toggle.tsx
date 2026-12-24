@@ -77,7 +77,7 @@ export function ThemeToggleNav() {
       aria-label={neo ? "Switch to professional design" : "Switch to neobrutalist design"}
       className="chip !min-h-[44px] cursor-pointer" title="Switch design ( / )">
       {neo ? <Briefcase size={15} /> : <Sparkles size={15} />}
-      <span className="hidden lg:inline">{neo ? "Professional" : "Neo"}</span>
+      <span>{neo ? "Pro" : "Neo"}</span>
     </button>
   );
 }
