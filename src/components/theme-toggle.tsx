@@ -15,8 +15,46 @@ export function applyTheme(next: Theme) {
   window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: next }));
 }
 
+let flipping = false;
+
+/**
+ * Square tiles flip downward in a wave, revealing the new design beneath.
+ * Tiles carry the outgoing theme's palette; the theme swaps underneath first.
+ */
 export function toggleTheme() {
-  applyTheme(currentTheme() === "professional" ? "neo" : "professional");
+  const from = currentTheme();
+  const next: Theme = from === "professional" ? "neo" : "professional";
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || flipping) { if (!flipping) applyTheme(next); return; }
+  flipping = true;
+
+  const size = window.innerWidth < 640 ? 56 : 72;
+  const cols = Math.ceil(window.innerWidth / size);
+  const rows = Math.ceil(window.innerHeight / size);
+  const overlay = document.createElement("div");
+  overlay.className = "tile-flip-overlay";
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  overlay.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+
+  const frag = document.createDocumentFragment();
+  let maxDelay = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const tile = document.createElement("div");
+      tile.className = `tile-flip-tile tile-from-${from}`;
+      const delay = r * 55 + c * 18;
+      maxDelay = Math.max(maxDelay, delay);
+      tile.style.animationDelay = `${delay}ms`;
+      // subtle checker so the grid reads as squared cards
+      if ((r + c) % 2 === 0) tile.style.filter = "brightness(0.965)";
+      frag.appendChild(tile);
+    }
+  }
+  overlay.appendChild(frag);
+  document.body.appendChild(overlay);
+  applyTheme(next); // new design revealed as tiles flip away
+  window.setTimeout(() => { overlay.remove(); flipping = false; }, maxDelay + 620);
 }
 
 function useTheme(): Theme {
