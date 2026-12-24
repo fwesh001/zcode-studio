@@ -71,3 +71,5 @@ details.card[open]{box-shadow:8px 8px 0 var(--gold)}
  55%{opacity:1}
  100%{transform:rotateX(-92deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tile-flip-overlay{display:none}}
+[data-theme="professional"] [style*="box-shadow"]{box-shadow:0 20px 45px -20px rgba(11,60,45,.4),0 2px 8px rgba(11,60,45,.07)!important}
+[data-theme="professional"] h1 span[class*="border-"]{border-radius:14px;border-color:transparent!important;padding-inline:.35em}
