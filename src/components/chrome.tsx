@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { site, whatsappLink } from "@/lib/data";
+import { ThemeToggleNav, ThemeUpgradeButton, ThemeShortcut } from "@/components/theme-toggle";
 
 export function Logo() {
   return (
@@ -27,8 +28,10 @@ export function Header() {
         <Logo />
         <nav className="hidden md:flex items-center gap-6 font-bold" aria-label="Main">
           {links.map(([t, h]) => <Link key={h} href={h} className="hover:underline underline-offset-4">{t}</Link>)}
+          <ThemeToggleNav />
           <Link href="/contact" className="btn btn-gold !min-h-[44px] !py-2">Start a project <ArrowUpRight size={18} /></Link>
         </nav>
+        <span className="md:hidden"><ThemeToggleNav /></span>
         <button className="menu-btn md:hidden grid place-items-center w-11 h-11 border-[3px] border-black rounded-[10px] bg-white" style={{ boxShadow: "3px 3px 0 #111" }}
           aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
@@ -72,6 +75,8 @@ export function Footer() {
           <p className="text-sm opacity-80">Founder: <a className="underline" href="https://zabdiel.tech">zabdiel.tech</a> · <a className="underline" href="https://zabdiel.cv">zabdiel.cv</a> · <a className="underline" href="https://github.com/fwesh001">GitHub</a></p>
         </div>
       </div>
+      <div className="px-4 pb-12"><ThemeUpgradeButton /></div>
+      <ThemeShortcut />
       <div className="border-t border-white/20 py-4 px-4 text-center text-sm opacity-70">
         <p>ZCODE Studio — Registered with SMEDAN (Small and Medium Enterprises Development Agency of Nigeria) · <a className="underline" href="/SMEDAN-ZCODE-Studio-Certificate.pdf" target="_blank" rel="noreferrer">View certificate</a></p>
         <p className="mt-1">© 2026 ZCODE Studio · Booking new projects · Replies within 1 business day</p>
